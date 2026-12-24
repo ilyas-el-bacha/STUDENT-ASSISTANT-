@@ -1,0 +1,6 @@
+{
+  "name": "AI Study Assistant",
+  "description": "Study smarter with AI: import PDF or text lessons in multiple languages, generate structured summaries, extract key points, take interactive quizzes, and receive personalized revision sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
