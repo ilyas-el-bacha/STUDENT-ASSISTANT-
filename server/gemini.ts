@@ -1,6 +1,10 @@
 import { GoogleGenAI } from '@google/genai';
 
-const GEMINI_MODEL = 'gemini-helium';
+const DEFAULT_FREE_TIER_MODEL = 'gemini-3.5-flash-lite';
+
+export function getGeminiModel(): string {
+  return process.env.GEMINI_MODEL?.trim() || DEFAULT_FREE_TIER_MODEL;
+}
 
 let cachedClient: GoogleGenAI | null = null;
 let cachedKey: string | undefined;
@@ -169,7 +173,7 @@ export async function generateStructuredJson(
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       const interaction = await ai.interactions.create({
-        model: GEMINI_MODEL,
+        model: getGeminiModel(),
         input: options.prompt,
         system_instruction: options.systemInstruction,
         generation_config: options.thinkingLevel
